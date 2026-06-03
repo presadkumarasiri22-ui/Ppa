@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Koriyan Sihinaya LK v1.0 | කොරියන් වචන 300</title>
+<meta name="theme-color" content="#fbbf24">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Noto+Sans+Sinhala:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000011;--card:rgba(15,15,35,0.55);--text:#fff;--gold:#fbbf24;--purple:#8b5cf6}
+body{font-family:'Noto Sans Sinhala',sans-serif;background:radial-gradient(ellipse at center, #0a0a2e 0%, #000011 100%);color:var(--text);margin:0;overflow-x:hidden;min-height:100vh}
+
+/* UNIVERSE EFFECTS */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+.nebula{position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(139,92,246,0.15) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(251,191,36,0.1) 0%,transparent 50%);z-index:-1;animation:drift 60s infinite linear}
+@keyframes drift{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+.limited-badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#000;padding:6px 14px;border-radius:25px;font-size:11px;font-weight:800;letter-spacing:1.5px;font-family:'Orbitron',sans-serif;box-shadow:0 0 20px rgba(251,191,36,0.5);z-index:10;border:2px solid rgba(255,255,255,0.3)}
+.gold-border{border:1.5px solid rgba(251,191,36,0.6);box-shadow:0 0 25px rgba(251,191,36,0.25)}
+.glass{background:var(--card);backdrop-filter:blur(30px)}
+.brand{font-family:'Orbitron',sans-serif;background:linear-gradient(135deg,var(--gold) 0%,#fff 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(251,191,36,0.5)}
+.tab{background:var(--card);border:1px solid rgba(251,191,36,0.3);border-radius:16px;padding:12px 18px;font-weight:700;font-size:14px;white-space:nowrap;transition:all.3s;cursor:pointer}
+.tab:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tab.active{background:linear-gradient(135deg,rgba(251,191,36,0.25),rgba(139,92,246,0.25));border-color:var(--gold);box-shadow:0 0 25px rgba(251,191,36,0.4)}
+.card{background:var(--card);border:1px solid rgba(251,191,36,0.25);border-radius:24px;padding:24px;text-align:center;transition:all.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+.card:hover{transform:translateY(-8px) scale(1.03);border-color:var(--gold);box-shadow:0 20px 50px rgba(251,191,36,0.35)}
+.menu{position:fixed;top:16px;right:16px;z-index:100;width:46px;height:46px;border-radius:50%;background:var(--card);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 0 20px rgba(251,191,36,0.3)}
+.dropdown{position:fixed;top:70px;right:16px;background:var(--card);border:1.5px solid var(--gold);border-radius:18px;padding:10px;min-width:210px;display:none;z-index:99;box-shadow:0 20px 60px rgba(0,0,0,0.7)}
+.dropdown.show{display:block;animation:sd.3s ease}
+@keyframes sd{from{opacity:0;transform:translateY(-12px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.scroll::-webkit-scrollbar{display:none}
+.stat-card{border-radius:20px;padding:22px;text-align:center;transition:all 0.4s}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(251,191,36,0.3)}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="nebula"></div>
+
+<div class="limited-badge">LIMITED EDITION v1.0</div>
+
+<div class="menu" onclick="m()">⋮</div>
+<div class="dropdown" id="d">
+  <div class="p-3 rounded-xl hover:bg-purple-500/20 cursor-pointer font-semibold" onclick="t()">🌙 Dark Mode</div>
+  <div class="p-3 rounded-xl hover:bg-purple-500/20 cursor-pointer font-semibold" onclick="a()">ℹ️ About LK v1.0</div>
+</div>
+
+<div id="am" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-[200] p-5 backdrop-blur-sm" onclick="this.classList.add('hidden')">
+  <div class="glass gold-border rounded-3xl p-7 max-w-sm w-full" onclick="event.stopPropagation()">
+    <h3 class="text-2xl font-bold brand mb-4">Koriyan Sihinaya LK v1.0</h3>
+    <p class="text-gray-300 text-sm mb-5 leading-relaxed">Universe Edition for Sri Lankan Korean learners. 300 essential words, 6 categories. 100% FREE forever. No ads, no login, no limits.</p>
+    <div class="text-xs text-yellow-400 mb-4">Made with ❤️ by Cyber Creative Team</div>
+    <button onclick="document.getElementById('am').classList.add('hidden')" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold">Close</button>
+  </div>
+</div>
+
+<section class="min-h-screen flex items-center px-4 relative">
+  <div class="max-w-5xl mx-auto py-16 text-center w-full">
+    <h1 class="text-4xl md:text-7xl font-extrabold mb-5 leading-tight">
+      <span class="brand">Koriyan Sihinaya LK</span>
+    </h1>
+    <p class="text-xl text-gray-200 mb-2 font-semibold">කොරියන් වචන 300 | වර්ග 6 | නොමිලේ</p>
+    <p class="text-gray-400 mb-10 text-lg">Learn Korean the easy way ✨</p>
+
+    <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-10">
+      <div class="stat-card glass gold-border"><div class="text-3xl font-bold brand mb-1">300+</div><div class="text-sm text-gray-300">Words</div></div>
+      <div class="stat-card glass gold-border"><div class="text-3xl font-bold brand mb-1">6</div><div class="text-sm text-gray-300">Categories</div></div>
+      <div class="stat-card glass gold-border"><div class="text-3xl font-bold brand mb-1">0₹</div><div class="text-sm text-gray-300">Free Forever</div></div>
+    </div>
+
+    <div class="flex justify-center gap-3 flex-wrap text-sm">
+      <span class="glass px-5 py-2.5 rounded-full font-semibold gold-border">✨ Limited Edition v1.0</span>
+      <span class="glass px-5 py-2.5 rounded-full font-semibold gold-border">🇰🇷🇱🇰 For Sri Lankans</span>
+      <span class="glass px-5 py-2.5 rounded-full font-semibold gold-border">📱 Mobile Optimized</span>
+    </div>
+  </div>
+</section>
+
+<div class="sticky top-0 bg-[var(--bg)] py-5 border-b border-yellow-500/30 backdrop-blur-2xl z-50">
+  <div class="max-w-5xl mx-auto px-4">
+    <div id="tabs" class="flex gap-3 overflow-x-auto pb-2 scroll"></div>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</div>
+
+<footer class="text-center py-12 border-t border-yellow-500/30 px-4">
+  <p class="text-2xl font-bold brand mb-3">Koriyan Sihinaya LK v1.0</p>
+  <p class="text-gray-300 text-sm mb-2">Made For You with ❤️</p>
+  <p class="text-sm text-yellow-400 mb-2">Powered by PREVERSE Mobility</p>
+  <p class="text-xs text-gray-500">© 2026 Cyber Creative Team. Limited Edition v1.0 Universe</p>
+</footer>
+
+<script>
+// Generate stars
+const stars=document.getElementById('stars');
+for(let i=0;i<150;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+
+function m(){document.getElementById('d').classList.toggle('show')}
+function t(){document.body.classList.toggle('light')}
+function a(){document.getElementById('am').classList.remove('hidden');m()}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu')&&!e.target.closest('#d'))document.getElementById('d').classList.remove('show')})
+
+const data={"සියල්ල":[],"ස්ථාන":[{ko:"学校",rom:"hakgyo",si:"පාසල"},{ko:"대학교",rom:"daehakgyo",si:"විශ්වවිද්‍යාලය"},{ko:"집",rom:"jip",si:"නිවස"},{ko:"회사",rom:"hoesa",si:"සමාගම"},{ko:"사무실",rom:"samusil",si:"කාර්යාලය"},{ko:"병원",rom:"byeongwon",si:"රෝහල"},{ko:"은행",rom:"eunhaeng",si:"බැංකුව"},{ko:"마트",rom:"mateu",si:"සුපිරි වෙළඳසැල"},{ko:"카페",rom:"kape",si:"කැෆේ"},{ko:"식당",rom:"sikdang",si:"ආපනශාලාව"},{ko:"공원",rom:"gongwon",si:"උද්‍යානය"},{ko:"역",rom:"yeok",si:"දුම්රිය ස්ථානය"},{ko:"공항",rom:"gonghang",si:"ගුවන් තොටුපළ"},{ko:"호텔",rom:"hotel",si:"හෝටලය"},{ko:"도서관",rom:"doseogwan",si:"පුස්තකාලය"},{ko:"박물관",rom:"bangmulgwan",si:"කෞතුකාගාරය"},{ko:"영화관",rom:"yeonghwagwan",si:"සිනමා ශාලාව"},{ko:"쇼핑몰",rom:"syopingmol",si:"සාප්පු සංකීර්ණය"},{ko:"바다",rom:"bada",si:"මුහුද"},{ko:"산",rom:"san",si:"කන්ද"},{ko:"강",rom:"gang",si:"ගඟ"},{ko:"도시",rom:"dosi",si:"නගරය"},{ko:"시골",rom:"sigol",si:"ගම"},{ko:"길",rom:"gil",si:"මාර්ගය"},{ko:"교차로",rom:"gyocharo",si:"හන්දිය"},{ko:"주차장",rom:"juchajang",si:"වාහන නැවැත්වීම"},{ko:"화장실",rom:"hwajangsil",si:"වැසිකිළිය"},{ko:"우체국",rom:"ucheguk",si:"තැපැල් කාර්යාලය"},{ko:"경찰서",rom:"gyeongchalseo",si:"පොලිස් ස්ථානය"},{ko:"소방서",rom:"sobangseo",si:"ගිනි නිවන ස්ථානය"},{ko:"교회",rom:"gyohoe",si:"දේවස්ථානය"},{ko:"사원",rom:"sawon",si:"පන්සල"},{ko:"시장",rom:"sijang",si:"වෙළඳපොළ"},{ko:"체육관",rom:"cheyukgwan",si:"ක්‍රීඩා ශාලාව"},{ko:"수영장",rom:"suyeongjang",si:"පිහිනුම් තටාකය"},{ko:"미용실",rom:"miyongsil",si:"රූපලාවන්‍යාගාරය"},{ko:"약국",rom:"yakguk",si:"ෆාමසිය"},{ko:"편의점",rom:"pyeonuijeom",si:"පහසුව සඳහා වෙළඳසැල"},{ko:"주유소",rom:"juyuso",si:"ඉන්ධන පිරවුම්හල"},{ko:"터미널",rom:"teomineol",si:"බස් නැවතුම්පළ"},{ko:"지하철",rom:"jihacheol",si:"උමං දුම්රිය"},{ko:"택시",rom:"taeksi",si:"කුලී රථය"},{ko:"버스",rom:"beoseu",si:"බසය"},{ko:"기차",rom:"gicha",si:"දුම්රිය"},{ko:"비행기",rom:"bihaenggi",si:"ගුවන් යානය"},{ko:"배",rom:"bae",si:"නැව"},{ko:"항구",rom:"hanggu",si:"වරාය"},{ko:"광장",rom:"gwangjang",si:"චතුරශ්‍රය"},{ko:"건물",rom:"geonmul",si:"ගොඩනැගිල්ල"},{ko:"방",rom:"bang",si:"කාමරය"},{ko:"침실",rom:"chimsil",si:"නිදන කාමරය"}],"තාක්ෂණය":[{ko:"컴퓨터",rom:"keompyuteo",si:"පරිගණකය"},{ko:"노트북",rom:"noteubuk",si:"ලැප්ටොප්"},{ko:"핸드폰",rom:"haendeupon",si:"ජංගම දුරකථනය"},{ko:"태블릿",rom:"taebeullit",si:"ටැබ්ලට්"},{ko:"모니터",rom:"moniteo",si:"තිරය"},{ko:"키보드",rom:"kibodeu",si:"යතුරුපුවරුව"},{ko:"마우스",rom:"mauseu",si:"මූසිකය"},{ko:"프린터",rom:"peurinteo",si:"මුද්‍රණ යන්ත්‍රය"},{ko:"카메라",rom:"kamera",si:"කැමරාව"},{ko:"충전기",rom:"chungjeongi",si:"චාජරය"},{ko:"배터리",rom:"baeteori",si:"බැටරිය"},{ko:"와이파이",rom:"wairai",si:"රැහැන් රහිත"},{ko:"블루투스",rom:"beullutuseu",si:"බ්ලූටූත්"},{ko:"USB",rom:"yuesbi",si:"USB"},{ko:"메모리",rom:"memori",si:"මතකය"},{ko:"하드디스크",rom:"hadeudiseukeu",si:"දෘඪ තැටිය"},{ko:"클라우드",rom:"keuraudu",si:"වලාකුළු"},{ko:"인공지능",rom:"in-gong jineung",si:"කෘතිම බුද්ධිය"},{ko:"로봇",rom:"robot",si:"යන්ත්‍ර මිනිසා"},{ko:"드론",rom:"deureun",si:"ඩ්‍රෝන"},{ko:"가상현실",rom:"gasang hyeonsil",si:"අතථ්‍ය යථාර්ථය"},{ko:"증강현실",rom:"jeunggang hyeonsil",si:"සංවර්ධිත යථාර්ථය"},{ko:"5G",rom:"opuji",si:"5G"},{ko:"스마트폰",rom:"seumateupon",si:"ස්මාර්ට් දුරකථනය"},{ko:"센서",rom:"senso",si:"සංවේදකය"},{ko:"칩",rom:"chip",si:"චිපය"},{ko:"소프트웨어",rom:"sopeuteuweeo",si:"මෘදුකාංග"},{ko:"하드웨어",rom:"hadeuweeo",si:"දෘඪාංග"},{ko:"시스템",rom:"siseutem",si:"පද්ධතිය"},{ko:"네트워크",rom:"neteuwokeu",si:"ජාලය"},{ko:"방화벽",rom:"banghwabyeok",si:"ගිනි බිත්තිය"},{ko:"바이러스",rom:"bairoseu",si:"වෛරසය"},{ko:"해킹",rom:"haeking",si:"සයිබර් ප්‍රහාරය"},{ko:"암호",rom:"amho",si:"සංකේතය"},{ko:"업데이트",rom:"eopdeiteu",si:"යාවත්කාලීන"},{ko:"설치",rom:"seolchi",si:"ස්ථාපනය"},{ko:"실행",rom:"silhaeng",si:"ක්‍රියාත්මක"},{ko:"종료",rom:"jongryo",si:"අවසන්"},{ko:"재시작",rom:"jaesijak",si:"නැවත ආරම්භ"},{ko:"화면",rom:"hwamyeon",si:"තිරය"},{ko:"소리",rom:"sori",si:"ශබ්දය"},{ko:"볼륨",rom:"bollyum",si:"ශබ්ද මට්ටම"},{ko:"밝기",rom:"balgi",si:"දීප්තිය"},{ko:"터치",rom:"teochi",si:"ස්පර්ශය"},{ko:"클릭",rom:"keullik",si:"ක්ලික්"},{ko:"스크롤",rom:"seukeurol",si:"අනුචලනය"},{ko:"드래그",rom:"deuraegeu",si:"ඇදීම"},{ko:"복사",rom:"boksa",si:"පිටපත්"},{ko:"붙여넣기",rom:"butyeoneogi",si:"අලවනවා"},{ko:"잘라내기",rom:"jallanaegi",si:"කැපීම"}],"ආහාර":[{ko:"밥",rom:"bap",si:"බත්"},{ko:"김치",rom:"gimchi",si:"කිම්චි"},{ko:"라면",rom:"ramyeon",si:"රාමන්"},{ko:"떡볶이",rom:"tteokbokki",si:"තොක්බොක්කි"},{ko:"불고기",rom:"bulgogi",si:"බුල්ගෝගි"},{ko:"치킨",rom:"chikin",si:"කුළු මස්"},{ko:"피자",rom:"pija",si:"පීසා"},{ko:"햄버거",rom:"haembeogeo",si:"හැම්බර්ගර්"},{ko:"샌드위치",rom:"saendeuwichi",si:"සැන්ඩ්විච්"},{ko:"국수",rom:"guksu",si:"නූඩ්ල්ස්"},{ko:"빵",rom:"ppang",si:"පාන්"},{ko:"케이크",rom:"keikeu",si:"කේක්"},{ko:"아이스크림",rom:"aiseukeurim",si:"අයිස්크‍රීම්"},{ko:"초콜릿",rom:"chokollit",si:"චොකලට්"},{ko:"사탕",rom:"satang",si:"කැන්ඩි"},{ko:"과일",rom:"gwail",si:"පළතුරු"},{ko:"사과",rom:"sagwa",si:"ඇපල්"},{ko:"바나",rom:"banana",si:"කෙසෙල්"},{ko:"딸기",rom:"ttalgi",si:"ස්ට්‍රෝබෙරි"},{ko:"포도",rom:"podo",si:"මිදි"},{ko:"수박",rom:"subak",si:"කොමඩු"},{ko:"오렌지",rom:"orenji",si:"දොඩම්"},{ko:"채소",rom:"chaeso",si:"එළවළු"},{ko:"감자",rom:"gamja",si:"අල"},{ko:"당근",rom:"danggeun",si:"කැරට්"},{ko:"양파",rom:"yangpa",si:"ලූණු"},{ko:"토마토",rom:"tomato",si:"තක්කාලි"},{ko:"고기",rom:"gogi",si:"මස්"},{ko:"돼지고기",rom:"dwaejigogi",si:"ඌරු මස්"},{ko:"소고기",rom:"sogogi",si:"හරක් මස්"},{ko:"생선",rom:"saengseon",si:"මාළු"},{ko:"새우",rom:"saeu",si:"ඉස්සෝ"},{ko:"계란",rom:"gyeran",si:"බිත්තරය"},{ko:"우유",rom:"uyu",si:"කිරි"},{ko:"치즈",rom:"chijeu",si:"චීස්"},{ko:"버터",rom:"beoteo",si:"බටර්"},{ko:"소금",rom:"sogeum",si:"ලුණු"},{ko:"설탕",rom:"seoltang",si:"සීනි"},{ko:"후추",rom:"huchu",si:"ගම්මිරිස්"},{ko:"간장",rom:"ganjang",si:"සෝයා සෝස්"},{ko:"고추장",rom:"gochujang",si:"ගොචුජං"},{ko:"물",rom:"mul",si:"වතුර"},{ko:"주스",rom:"juseu",si:"යුෂ"},{ko:"콜라",rom:"kolla",si:"කොකාකෝලා"},{ko:"커피",rom:"keopi",si:"කෝපි"},{ko:"차",rom:"cha",si:"තේ"},{ko:"맥주",rom:"maekju",si:"බියර්"},{ko:"와인",rom:"wain",si:"වයින්"},{ko:"국",rom:"guk",si:"සුප්"},{ko:"반찬",rom:"banchan",si:"අතුරු කෑම"}],"K-Pop/Slang":[{ko:"대박",rom:"daebak",si:"අතිවිශිෂ්ටයි"},{ko:"화이팅",rom:"hwaiting",si:"අපි යමු!"},{ko:"오빠",rom:"oppa",si:"අයියා"},{ko:"언니",rom:"eonni",si:"අක්කා"},{ko:"친구",rom:"chingu",si:"මිතුරා"},{ko:"사랑",rom:"sarang",si:"ආදරය"},{ko:"미안해",rom:"mianhae",si:"සමාවන්න"},{ko:"고마워",rom:"gomawo",si:"ස්තූතියි"},{ko:"안녕",rom:"annyeong",si:"ආයුබෝවන්"},{ko:"잘가",rom:"jalga",si:"යාමට ඉඩ දෙන්න"},{ko:"괜찮아",rom:"gwaenchana",si:"කමක් නැත"},{ko:"몰라",rom:"molla",si:"නොදනී"},{ko:"진짜",rom:"jinjja",si:"සැබවින්ම"},{ko:"뭐야",rom:"mwoya",si:"මෙය කුමක්ද?"},{ko:"왜",rom:"wae",si:"ඇයි?"},{ko:"언제",rom:"eonje",si:"කවදාද?"},{ko:"어디",rom:"eodi",si:"කොහිද?"},{ko:"누구",rom:"nugu",si:"කවුද?"},{ko:"어떻게",rom:"eotteoke",si:"කෙසේද?"},{ko:"예뻐",rom:"yeppeo",si:"ලස්සනයි"},{ko:"멋있어",rom:"meosisseo",si:"විශිෂ්ටයි"},{ko:"귀여워",rom:"gwiyeowo",si:"ආදරණීයයි"},{ko:"배고파",rom:"baegopa",si:"බඩගින්න"},{ko:"졸려",rom:"jollyeo",si:"නිදිමතයි"},{ko:"바빠",rom:"bappa",si:"කාර්යබහුලයි"},{ko:"힘들어",rom:"himdeureo",si:"අසීරුයි"},{ko:"신나",rom:"sinna",si:"සතුටුයි"},{ko:"슬퍼",rom:"seulpeo",si:"දුකයි"},{ko:"화나",rom:"hwana",si:"කෝපයි"},{ko:"웃어",rom:"useo",si:"සිනාසෙන්න"},{ko:"울지마",rom:"uljima",si:"අඬන්න එපා"},{ko:"기다려",rom:"gidaryeo",si:"රැඳී සිටින්න"},{ko:"빨리",rom:"ppalli",si:"ඉක්මනින්"},{ko:"천히",rom:"cheonhi",si:"සෙමින්"},{ko:"조금",rom:"jogeum",si:"සුළු වශයෙන්"},{ko:"많이",rom:"mani",si:"බොහෝ"},{ko:"다",rom:"da",si:"සියල්ල"},{ko:"하나",rom:"hana",si:"එක"},{ko:"둘",rom:"dul",si:"දෙක"},{ko:"셋",rom:"set",si:"තුන"},{ko:"좋아",rom:"joa",si:"හොඳයි"},{ko:"싫어",rom:"silheo",si:"අකමැතියි"},{ko:"가자",rom:"gaja",si:"යමු"},{ko:"와",rom:"wa",si:"එන්න"},{ko:"지금",rom:"jigeum",si:"දැන්"},{ko:"내일",rom:"naeil",si:"හෙට"},{ko:"오늘",rom:"oneul",si:"අද"},{ko:"어제",rom:"eoje",si:"ඊයේ"},{ko:"최고",rom:"choego",si:"උසස්ම"},{ko:"파이팅",rom:"paiting",si:"අපි යමු!"}],"Business/Work":[{ko:"일",rom:"il",si:"රැකියාව"},{ko:"회사",rom:"hoesa",si:"සමාගම"},{ko:"직원",rom:"jikwon",si:"සේවකයා"},{ko:"사장",rom:"sajang",si:"ප්‍රධානියා"},{ko:"동료",rom:"dongryo",si:"සහ සේවකයා"},{ko:"월급",rom:"wolgeup",si:"වැටුප"},{ko:"회의",rom:"hoeui",si:"රැස්වීම"},{ko:"프로젝트",rom:"peurojekteu",si:"ව්‍යාපෘතිය"},{ko:"업무",rom:"eommu",si:"රාජකාරිය"},{ko:"보고서",rom:"bogo-seo",si:"වාර්තාව"},{ko:"계약",rom:"gyeyak",si:"ගිවිසුම"},{ko:"면접",rom:"myeonjeop",si:"අන්තර්ග්‍රහණය"},{ko:"이력서",rom:"iryeokseo",si:"චරිතාපදානය"},{ko:"지원",rom:"jiwon",si:"අයදුම"},{ko:"채용",rom:"chaeyong",si:"බඳවා ගැනීම"},{ko:"퇴근",rom:"toekeun",si:"රැකියාවෙන් පිටවීම"},{ko:"출근",rom:"chulgeun",si:"රැකියාවට පැමිණීම"},{ko:"휴가",rom:"hyuga",si:"නිවාඩුව"},{ko:"연차",rom:"yeoncha",si:"වාර්ෂික නිවාඩු"},{ko:"야근",rom:"yageun",si:"රාත්‍රී වැඩ"},{ko:"주말",rom:"jumal",si:"සති අන්තය"},{ko:"시간",rom:"sigan",si:"කාලය"},{ko:"마감",rom:"magam",si:"කාල සීමාව"},{ko:"일정",rom:"iljeong",si:"කාලසටහන"},{ko:"계획",rom:"gyehoek",si:"සැලසුම"},{ko:"목표",rom:"mokpyo",si:"ඉලක්කය"},{ko:"성과",rom:"seonggwa",si:"ප්‍රතිඵලය"},{ko:"평가",rom:"pyeongga",si:"ඇගයීම"},{ko:"보너스",rom:"boneoseu",si:"ප්‍රසාද දීමනාව"},{ko:"승진",rom:"seungjin",si:"උසස් වීම"},{ko:"해고",rom:"haego",si:"සේවයෙන් නෙරපීම"},{ko:"경력",rom:"gyeongnyeok",si:"අත්දැකීම්"},{ko:"스킬",rom:"seukil",si:"හැකියාව"},{ko:"팀",rom:"tim",si:"කණ්ඩායම"},{ko:"부서",rom:"buseo",si:"අංශය"},{ko:"고객",rom:"gogaek",si:"පාරිභෝගිකයා"},{ko:"서비스",rom:"seobiseu",si:"සේවය"},{ko:"제품",rom:"jepum",si:"නිෂ්පාදනය"},{ko:"판매",rom:"panmae",si:"විකිණීම"},{ko:"구매",rom:"gumae",si:"මිලදී ගැනීම"},{ko:"가격",rom:"gagyeok",si:"මිල"},{ko:"할인",rom:"harin",si:"වට්ටම"},{ko:"영수증",rom:"yeongsujeung",si:"රසීදිය"},{ko:"현금",rom:"hyeongeum",si:"මුදල්"},{ko:"카드",rom:"kadeu",si:"කාඩ්පත"},{ko:"계좌",rom:"gyejwa",si:"ගිණුම"},{ko:"송금",rom:"songgeum",si:"මුදල් යැවීම"},{ko:"세금",rom:"segeum",si:"බද්ද"},{ko:"예산",rom:"yesan",si:"අයවැය"}],"Feelings/Emotions":[{ko:"행복",rom:"haengbok",si:"සතුට"},{ko:"슬픔",rom:"seulpeum",si:"දුක"},{ko:"화",rom:"hwa",si:"කෝපය"},{ko:"사랑",rom:"sarang",si:"ආදරය"},{ko:"그리움",rom:"geurium",si:"හැඟීම"},{ko:"기쁨",rom:"gippeum",si:"ප්‍රීතිය"},{ko:"걱정",rom:"geokjeong",si:"කනස්සල්ල"},{ko:"두려움",rom:"duryeoum",si:"බිය"},{ko:"놀람",rom:"nollam",si:"විස්මය"},{ko:"실망",rom:"silmang",si:"කලකිරීම"},{ko:"기대",rom:"gidae",si:"අපේක්ෂාව"},{ko:"피곤",rom:"pigon",si:"තෙහෙට්ටුව"},{ko:"스트레스",rom:"seuteureseu",si:"මානසික ආතතිය"},{ko:"평화",rom:"pyeonghwa",si:"සාමය"},{ko:"질투",rom:"jiltu",si:"ඊර්ෂ්‍යාව"},{ko:"자부심",rom:"jabusim",si:"ආඩම්බරය"},{ko:"부끄러움",rom:"bukkeureoum",si:"ලැජ්ජාව"},{ko:"외로움",rom:"oeroum",si:"තනිකම"},{ko:"만족",rom:"manjok",si:"තෘප්තිය"},{ko:"불만",rom:"bulman",si:"අතෘප්තිය"},{ko:"감사",rom:"gamsa",si:"කෘතඥතාව"},{ko:"미움",rom:"mium",si:"වෛරය"},{ko:"연민",rom:"yeonmin",si:"අනුකම්පාව"},{ko:"희망",rom:"huimang",si:"බලා
